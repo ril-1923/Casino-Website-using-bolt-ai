@@ -1,0 +1,17 @@
+/* Royal Flush Casino - Shared Styles */
+/* Each page has its own theme via embedded styles. This file resets Vite defaults. */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-width: 320px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}

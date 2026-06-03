@@ -1,0 +1,1555 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Royal Flush Casino - VIP Club</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+      :root {
+        --teal: #00b4d8;
+        --teal-dark: #0096c7;
+        --teal-deeper: #0077b6;
+        --teal-light: #48cae4;
+        --teal-glow: rgba(0, 180, 216, 0.2);
+        --navy: #020b18;
+        --navy-mid: #04152d;
+        --navy-panel: #061a35;
+        --navy-surface: #082040;
+        --navy-card: #071830;
+        --text-primary: #e8f4fd;
+        --text-muted: #6a8aaa;
+        --bronze: #cd7f32;
+        --silver: #c0c0c0;
+        --gold-vip: #d4af37;
+        --platinum: #e5e4e2;
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+
+      body {
+        background-color: var(--navy);
+        color: var(--text-primary);
+        font-family: 'Raleway', sans-serif;
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      h1, h2, h3, h4 {
+        font-family: 'Cormorant Garamond', serif;
+        line-height: 1.15;
+      }
+
+      /* ── NAVBAR ─────────────────────────────── */
+      .navbar-casino {
+        background: rgba(2, 11, 24, 0.97);
+        backdrop-filter: blur(15px);
+        border-bottom: 1px solid rgba(0, 180, 216, 0.2);
+        padding: 1rem 0;
+        position: fixed;
+        width: 100%;
+        top: 0;
+        z-index: 1000;
+      }
+
+      .navbar-brand-logo {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: var(--teal) !important;
+        letter-spacing: 3px;
+        text-decoration: none;
+        font-style: italic;
+      }
+
+      .navbar-brand-logo span { color: var(--text-primary); font-style: normal; }
+
+      .nav-link-casino {
+        color: var(--text-muted) !important;
+        font-family: 'Raleway', sans-serif;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-size: 0.72rem;
+        padding: 0.5rem 1rem !important;
+        transition: color 0.3s ease;
+        text-decoration: none;
+      }
+
+      .nav-link-casino:hover,
+      .nav-link-casino.active { color: var(--teal) !important; }
+
+      .nav-btn-vip {
+        background: linear-gradient(135deg, var(--teal-deeper), var(--teal));
+        color: #fff !important;
+        font-weight: 700;
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 0.5rem 1.5rem !important;
+        border-radius: 2px;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .nav-btn-vip:hover {
+        background: linear-gradient(135deg, var(--teal), var(--teal-light));
+        transform: translateY(-1px);
+        box-shadow: 0 4px 20px rgba(0, 180, 216, 0.4);
+      }
+
+      .navbar-toggler-casino {
+        border: 1px solid var(--teal);
+        padding: 4px 8px;
+        background: transparent;
+      }
+
+      .navbar-toggler-casino .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(0, 180, 216, 1)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      }
+
+      /* ── HERO ────────────────────────────────── */
+      .vip-hero {
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 30% 50%, rgba(0, 119, 182, 0.2) 0%, transparent 55%),
+          radial-gradient(ellipse at 80% 20%, rgba(0, 180, 216, 0.1) 0%, transparent 45%),
+          linear-gradient(180deg, #04152d 0%, #020b18 100%);
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        padding-top: 80px;
+      }
+
+      .hero-particles {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .particle {
+        position: absolute;
+        width: 2px;
+        height: 2px;
+        border-radius: 50%;
+        background: var(--teal);
+        animation: drift linear infinite;
+        opacity: 0;
+      }
+
+      @keyframes drift {
+        0%   { transform: translateY(100vh) translateX(0); opacity: 0; }
+        10%  { opacity: 0.6; }
+        90%  { opacity: 0.3; }
+        100% { transform: translateY(-100px) translateX(var(--dx)); opacity: 0; }
+      }
+
+      .hero-constellation {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 55%;
+        height: 100%;
+        overflow: hidden;
+        opacity: 0.15;
+        pointer-events: none;
+      }
+
+      .hero-constellation svg {
+        width: 100%;
+        height: 100%;
+      }
+
+      .vip-eyebrow {
+        font-family: 'Raleway', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--teal);
+        margin-bottom: 1.25rem;
+      }
+
+      .vip-hero-title {
+        font-size: clamp(3rem, 7vw, 6rem);
+        font-weight: 700;
+        color: var(--text-primary);
+        line-height: 1.0;
+        margin-bottom: 1.25rem;
+      }
+
+      .vip-hero-title .teal-word {
+        color: var(--teal);
+        font-style: italic;
+      }
+
+      .hero-divider {
+        width: 60px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--teal-deeper), var(--teal-light));
+        margin: 1.5rem 0;
+      }
+
+      .vip-hero-subtitle {
+        font-family: 'Raleway', sans-serif;
+        font-size: 1.1rem;
+        font-weight: 400;
+        color: var(--text-muted);
+        max-width: 500px;
+        line-height: 1.75;
+        margin-bottom: 2.5rem;
+      }
+
+      .btn-teal {
+        background: linear-gradient(135deg, var(--teal-deeper), var(--teal));
+        color: #fff;
+        font-family: 'Raleway', sans-serif;
+        font-weight: 800;
+        font-size: 0.78rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 0.9rem 2.5rem;
+        border: none;
+        border-radius: 2px;
+        transition: all 0.35s ease;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-teal:hover {
+        background: linear-gradient(135deg, var(--teal), var(--teal-light));
+        transform: translateY(-2px);
+        box-shadow: 0 10px 35px rgba(0, 180, 216, 0.45);
+        color: #fff;
+      }
+
+      .btn-outline-teal {
+        background: transparent;
+        color: var(--teal);
+        font-family: 'Raleway', sans-serif;
+        font-weight: 800;
+        font-size: 0.78rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 0.9rem 2.5rem;
+        border: 1px solid rgba(0, 180, 216, 0.5);
+        border-radius: 2px;
+        transition: all 0.35s ease;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+      }
+
+      .btn-outline-teal:hover {
+        background: rgba(0, 180, 216, 0.1);
+        border-color: var(--teal);
+        color: var(--teal-light);
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(0, 180, 216, 0.15);
+      }
+
+      .vip-stats-row {
+        display: flex;
+        gap: 2.5rem;
+        flex-wrap: wrap;
+        margin-top: 3.5rem;
+        padding-top: 2.5rem;
+        border-top: 1px solid rgba(0, 180, 216, 0.15);
+      }
+
+      .vip-stat {
+        text-align: left;
+      }
+
+      .vip-stat-num {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--teal);
+        display: block;
+        line-height: 1;
+      }
+
+      .vip-stat-label {
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-top: 0.25rem;
+        display: block;
+      }
+
+      /* ── SECTION HEADERS ─────────────────────── */
+      .sec-eyebrow {
+        font-family: 'Raleway', sans-serif;
+        font-size: 0.68rem;
+        font-weight: 800;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+        color: var(--teal);
+        margin-bottom: 0.75rem;
+      }
+
+      .sec-title {
+        font-size: clamp(2rem, 4vw, 3.5rem);
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.75rem;
+      }
+
+      .sec-line {
+        width: 50px;
+        height: 1px;
+        background: linear-gradient(90deg, var(--teal-deeper), var(--teal-light));
+        margin-bottom: 1.5rem;
+      }
+
+      .sec-line-center { margin-left: auto; margin-right: auto; }
+
+      .sec-sub {
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.7;
+        max-width: 560px;
+        font-weight: 400;
+      }
+
+      /* ── TIER SECTION ────────────────────────── */
+      .tiers-section {
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(0, 150, 199, 0.08) 0%, transparent 55%),
+          var(--navy-mid);
+        padding: 7rem 0;
+      }
+
+      /* VIP Tier Cards */
+      .tier-card {
+        perspective: 1000px;
+        height: 460px;
+        cursor: pointer;
+      }
+
+      .tier-card-inner {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        transition: transform 0.7s ease;
+        transform-style: preserve-3d;
+      }
+
+      .tier-card:hover .tier-card-inner {
+        transform: rotateY(180deg);
+      }
+
+      .tier-front,
+      .tier-back {
+        position: absolute;
+        inset: 0;
+        backface-visibility: hidden;
+        border-radius: 6px;
+        overflow: hidden;
+      }
+
+      .tier-back {
+        transform: rotateY(180deg);
+      }
+
+      /* Bronze */
+      .tier-bronze .tier-front,
+      .tier-bronze .tier-back {
+        background: linear-gradient(145deg, #1a0e05, #0f0802);
+        border: 1px solid rgba(205, 127, 50, 0.3);
+      }
+      .tier-bronze .tier-accent { color: var(--bronze); }
+      .tier-bronze .tier-line { background: var(--bronze); }
+      .tier-bronze .tier-badge { background: rgba(205, 127, 50, 0.15); border-color: rgba(205, 127, 50, 0.4); color: var(--bronze); }
+      .tier-bronze .btn-tier { background: var(--bronze); }
+
+      /* Silver */
+      .tier-silver .tier-front,
+      .tier-silver .tier-back {
+        background: linear-gradient(145deg, #0f0f0f, #070707);
+        border: 1px solid rgba(192, 192, 192, 0.3);
+      }
+      .tier-silver .tier-accent { color: var(--silver); }
+      .tier-silver .tier-line { background: var(--silver); }
+      .tier-silver .tier-badge { background: rgba(192, 192, 192, 0.1); border-color: rgba(192, 192, 192, 0.35); color: var(--silver); }
+      .tier-silver .btn-tier { background: #888; }
+
+      /* Gold */
+      .tier-gold .tier-front,
+      .tier-gold .tier-back {
+        background: linear-gradient(145deg, #14100a, #0a0804);
+        border: 1px solid rgba(212, 175, 55, 0.35);
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.08);
+      }
+      .tier-gold .tier-accent { color: var(--gold-vip); }
+      .tier-gold .tier-line { background: var(--gold-vip); }
+      .tier-gold .tier-badge { background: rgba(212, 175, 55, 0.12); border-color: rgba(212, 175, 55, 0.4); color: var(--gold-vip); }
+      .tier-gold .btn-tier { background: var(--gold-vip); color: #000; }
+
+      /* Platinum */
+      .tier-platinum .tier-front,
+      .tier-platinum .tier-back {
+        background: linear-gradient(145deg, #071830, #030d1a);
+        border: 1px solid rgba(0, 180, 216, 0.4);
+        box-shadow: 0 0 40px rgba(0, 180, 216, 0.12);
+      }
+      .tier-platinum .tier-accent { color: var(--teal); }
+      .tier-platinum .tier-line { background: linear-gradient(90deg, var(--teal-deeper), var(--teal-light)); }
+      .tier-platinum .tier-badge { background: rgba(0, 180, 216, 0.12); border-color: rgba(0, 180, 216, 0.4); color: var(--teal); }
+      .tier-platinum .btn-tier { background: linear-gradient(135deg, var(--teal-deeper), var(--teal)); }
+
+      .tier-front-inner {
+        padding: 2.5rem 2rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .tier-icon {
+        font-size: 3rem;
+        line-height: 1;
+        margin-bottom: 1.25rem;
+      }
+
+      .tier-badge {
+        display: inline-block;
+        font-family: 'Raleway', sans-serif;
+        font-size: 0.65rem;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 0.3rem 0.8rem;
+        border: 1px solid;
+        border-radius: 2px;
+        margin-bottom: 1.5rem;
+      }
+
+      .tier-name {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.25rem;
+      }
+
+      .tier-line {
+        width: 40px;
+        height: 1px;
+        margin: 0.75rem 0 1.25rem;
+      }
+
+      .tier-perk-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        flex: 1;
+      }
+
+      .tier-perk-list li {
+        font-family: 'Raleway', sans-serif;
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        padding: 0.35rem 0;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .tier-perk-list li i {
+        font-size: 0.7rem;
+        flex-shrink: 0;
+      }
+
+      .tier-hover-hint {
+        text-align: center;
+        font-size: 0.68rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        margin-top: 1.25rem;
+      }
+
+      /* Back of card */
+      .tier-back-inner {
+        padding: 2rem;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+      }
+
+      .tier-back-icon {
+        font-size: 3.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      .tier-back-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+      }
+
+      .tier-back-desc {
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        line-height: 1.7;
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+      }
+
+      .tier-back-cashback {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 3rem;
+        font-weight: 700;
+        line-height: 1;
+        margin-bottom: 0.25rem;
+      }
+
+      .tier-back-cashback-label {
+        font-size: 0.68rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+        display: block;
+      }
+
+      .btn-tier {
+        color: #fff;
+        font-family: 'Raleway', sans-serif;
+        font-weight: 800;
+        font-size: 0.72rem;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 0.7rem 2rem;
+        border: none;
+        border-radius: 2px;
+        cursor: pointer;
+        text-decoration: none;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        display: inline-block;
+      }
+
+      .btn-tier:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+        color: #fff;
+      }
+
+      /* ── BENEFITS ────────────────────────────── */
+      .benefits-section {
+        background: var(--navy);
+        padding: 7rem 0;
+      }
+
+      .benefit-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 1.5rem;
+        padding: 2rem 0;
+        border-bottom: 1px solid rgba(0, 180, 216, 0.06);
+        transition: all 0.3s ease;
+      }
+
+      .benefit-row:last-child { border-bottom: none; }
+
+      .benefit-row:hover { padding-left: 8px; }
+
+      .benefit-icon-box {
+        width: 54px;
+        height: 54px;
+        border-radius: 4px;
+        background: rgba(0, 180, 216, 0.08);
+        border: 1px solid rgba(0, 180, 216, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        transition: all 0.3s ease;
+      }
+
+      .benefit-row:hover .benefit-icon-box {
+        background: rgba(0, 180, 216, 0.15);
+        border-color: rgba(0, 180, 216, 0.45);
+        box-shadow: 0 0 20px rgba(0, 180, 216, 0.15);
+      }
+
+      .benefit-icon-box i { font-size: 1.3rem; color: var(--teal); }
+
+      .benefit-text h5 {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.35rem;
+      }
+
+      .benefit-text p {
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        line-height: 1.65;
+        margin: 0;
+        font-weight: 400;
+      }
+
+      /* ── COMPARISON TABLE ────────────────────── */
+      .compare-section {
+        background: var(--navy-mid);
+        padding: 7rem 0;
+      }
+
+      .compare-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: hidden;
+        border-radius: 4px;
+      }
+
+      .compare-table th {
+        font-family: 'Raleway', sans-serif;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        padding: 1.25rem 1rem;
+        text-align: center;
+        border-bottom: 1px solid rgba(0, 180, 216, 0.15);
+      }
+
+      .compare-table th:first-child { text-align: left; }
+
+      .compare-table td {
+        padding: 1rem 1rem;
+        font-size: 0.88rem;
+        font-weight: 500;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        text-align: center;
+        vertical-align: middle;
+      }
+
+      .compare-table td:first-child {
+        text-align: left;
+        color: var(--text-muted);
+        font-weight: 600;
+      }
+
+      .compare-table tr:last-child td { border-bottom: none; }
+
+      .compare-table tr:hover td { background: rgba(0, 180, 216, 0.03); }
+
+      .th-bronze { color: var(--bronze); }
+      .th-silver { color: var(--silver); }
+      .th-gold   { color: var(--gold-vip); }
+      .th-plat   { color: var(--teal); }
+
+      .td-check { color: var(--teal); font-size: 1rem; }
+      .td-cross { color: rgba(255,255,255,0.15); font-size: 0.9rem; }
+
+      .compare-table-wrap {
+        background: var(--navy-panel);
+        border: 1px solid rgba(0, 180, 216, 0.12);
+        border-radius: 4px;
+        overflow-x: auto;
+      }
+
+      /* ── EXCLUSIVE OFFERS ────────────────────── */
+      .offers-section {
+        background: var(--navy);
+        padding: 7rem 0;
+      }
+
+      .offer-card {
+        background: var(--navy-card);
+        border: 1px solid rgba(0, 180, 216, 0.12);
+        border-radius: 4px;
+        overflow: hidden;
+        transition: all 0.35s ease;
+        height: 100%;
+        position: relative;
+      }
+
+      .offer-card:hover {
+        border-color: rgba(0, 180, 216, 0.35);
+        transform: translateY(-6px);
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5), 0 0 30px rgba(0, 180, 216, 0.08);
+      }
+
+      .offer-header {
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4rem;
+        position: relative;
+      }
+
+      .offer-h1 { background: linear-gradient(135deg, #0a1a0a, #040e04); }
+      .offer-h2 { background: linear-gradient(135deg, #071830, #030d1a); }
+      .offer-h3 { background: linear-gradient(135deg, #14100a, #0a0804); }
+
+      .offer-ribbon {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        font-size: 0.62rem;
+        font-weight: 800;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        padding: 0.25rem 0.6rem;
+        border-radius: 2px;
+        background: var(--teal);
+        color: #fff;
+      }
+
+      .offer-body {
+        padding: 1.5rem;
+      }
+
+      .offer-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+      }
+
+      .offer-desc {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        line-height: 1.65;
+        margin-bottom: 1rem;
+        font-weight: 400;
+      }
+
+      .offer-value {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 2.2rem;
+        font-weight: 700;
+        color: var(--teal);
+      }
+
+      .offer-value-sub {
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-muted);
+        display: block;
+        margin-top: 0.15rem;
+      }
+
+      /* ── HOW TO JOIN ─────────────────────────── */
+      .join-section {
+        background:
+          radial-gradient(ellipse at 30% 50%, rgba(0, 119, 182, 0.12) 0%, transparent 55%),
+          var(--navy-mid);
+        padding: 7rem 0;
+        border-top: 1px solid rgba(0, 180, 216, 0.1);
+      }
+
+      .step-card {
+        text-align: center;
+        padding: 2rem 1.5rem;
+        position: relative;
+      }
+
+      .step-number {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 5rem;
+        font-weight: 700;
+        color: rgba(0, 180, 216, 0.08);
+        line-height: 1;
+        position: absolute;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%);
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .step-icon {
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        background: rgba(0, 180, 216, 0.08);
+        border: 1px solid rgba(0, 180, 216, 0.25);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 2rem auto 1.5rem;
+        position: relative;
+        z-index: 1;
+        transition: all 0.3s ease;
+      }
+
+      .step-card:hover .step-icon {
+        background: rgba(0, 180, 216, 0.15);
+        border-color: var(--teal);
+        box-shadow: 0 0 25px rgba(0, 180, 216, 0.2);
+      }
+
+      .step-icon i { font-size: 1.4rem; color: var(--teal); }
+
+      .step-title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 0.5rem;
+        position: relative;
+        z-index: 1;
+      }
+
+      .step-desc {
+        color: var(--text-muted);
+        font-size: 0.88rem;
+        line-height: 1.65;
+        font-weight: 400;
+        position: relative;
+        z-index: 1;
+      }
+
+      /* ── CTA BANNER ──────────────────────────── */
+      .cta-section {
+        background:
+          radial-gradient(ellipse at 50% 50%, rgba(0, 150, 199, 0.18) 0%, transparent 60%),
+          var(--navy);
+        padding: 7rem 0;
+        text-align: center;
+      }
+
+      .cta-title {
+        font-size: clamp(2.5rem, 5vw, 4.5rem);
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 1rem;
+        line-height: 1.1;
+      }
+
+      .cta-title .teal-word { color: var(--teal); font-style: italic; }
+
+      .cta-sub {
+        color: var(--text-muted);
+        font-size: 1.05rem;
+        max-width: 520px;
+        margin: 0 auto 2.5rem;
+        line-height: 1.7;
+        font-weight: 400;
+      }
+
+      /* ── FOOTER ──────────────────────────────── */
+      footer {
+        background: #010710;
+        border-top: 1px solid rgba(0, 180, 216, 0.12);
+        padding: 4rem 0 2rem;
+      }
+
+      .footer-brand {
+        font-family: 'Cormorant Garamond', serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        font-style: italic;
+        color: var(--teal);
+        display: block;
+        margin-bottom: 1rem;
+        letter-spacing: 2px;
+      }
+
+      .footer-brand span { font-style: normal; color: var(--text-primary); }
+
+      .footer-tagline {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+        line-height: 1.7;
+        max-width: 280px;
+        margin-bottom: 1.5rem;
+        font-weight: 400;
+      }
+
+      .footer-heading {
+        font-family: 'Raleway', sans-serif;
+        font-size: 0.65rem;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-weight: 800;
+        color: var(--teal);
+        margin-bottom: 1.25rem;
+      }
+
+      .footer-link {
+        display: block;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.85rem;
+        margin-bottom: 0.6rem;
+        font-weight: 500;
+        transition: color 0.2s;
+      }
+
+      .footer-link:hover { color: var(--text-primary); }
+
+      .footer-social { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+      .social-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        border: 1px solid rgba(0, 180, 216, 0.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+      }
+
+      .social-btn:hover {
+        border-color: var(--teal);
+        color: var(--teal);
+        background: rgba(0, 180, 216, 0.08);
+      }
+
+      .footer-bottom {
+        margin-top: 3rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid rgba(255,255,255,0.04);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .footer-bottom p { color: var(--text-muted); font-size: 0.78rem; margin: 0; }
+      .footer-legal { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+      .footer-legal a { color: var(--text-muted); font-size: 0.75rem; text-decoration: none; transition: color 0.2s; }
+      .footer-legal a:hover { color: var(--text-primary); }
+
+      /* ── ANIMATIONS ──────────────────────────── */
+      .fade-up {
+        opacity: 0;
+        transform: translateY(25px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+      }
+      .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+      ::-webkit-scrollbar { width: 6px; }
+      ::-webkit-scrollbar-track { background: var(--navy); }
+      ::-webkit-scrollbar-thumb { background: var(--teal-deeper); border-radius: 3px; }
+
+      @media (max-width: 767px) {
+        .tier-card { height: 520px; }
+        .vip-stats-row { gap: 1.5rem; }
+        .footer-bottom { flex-direction: column; text-align: center; }
+        .footer-legal { justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar-casino">
+      <div class="container">
+        <div class="d-flex align-items-center justify-content-between w-100">
+          <a href="index.html" class="navbar-brand-logo"><em>Royal</em><span>Flush</span></a>
+
+          <button class="navbar-toggler-casino d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+
+          <div class="collapse d-lg-flex align-items-center gap-2" id="navMenu">
+            <a href="index.html" class="nav-link-casino">Home</a>
+            <a href="games.html" class="nav-link-casino">Games</a>
+            <a href="vip.html" class="nav-link-casino active">VIP Club</a>
+            <a href="vip.html" class="nav-btn-vip ms-2">Join VIP</a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="vip-hero">
+      <!-- Particles -->
+      <div class="hero-particles" id="particles-container"></div>
+      <!-- Constellation Lines SVG -->
+      <div class="hero-constellation">
+        <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg">
+          <line x1="100" y1="100" x2="300" y2="200" stroke="#00b4d8" stroke-width="0.5"/>
+          <line x1="300" y1="200" x2="500" y2="150" stroke="#00b4d8" stroke-width="0.5"/>
+          <line x1="500" y1="150" x2="450" y2="350" stroke="#00b4d8" stroke-width="0.5"/>
+          <line x1="450" y1="350" x2="200" y2="400" stroke="#00b4d8" stroke-width="0.5"/>
+          <line x1="200" y1="400" x2="100" y2="100" stroke="#00b4d8" stroke-width="0.5"/>
+          <line x1="300" y1="200" x2="450" y2="350" stroke="#00b4d8" stroke-width="0.5"/>
+          <line x1="150" y1="600" x2="350" y2="550" stroke="#00b4d8" stroke-width="0.5"/>
+          <line x1="350" y1="550" x2="500" y2="650" stroke="#00b4d8" stroke-width="0.5"/>
+          <line x1="500" y1="650" x2="400" y2="750" stroke="#00b4d8" stroke-width="0.5"/>
+          <line x1="400" y1="750" x2="150" y2="600" stroke="#00b4d8" stroke-width="0.5"/>
+          <circle cx="100" cy="100" r="3" fill="#00b4d8" opacity="0.6"/>
+          <circle cx="300" cy="200" r="3" fill="#00b4d8" opacity="0.6"/>
+          <circle cx="500" cy="150" r="3" fill="#00b4d8" opacity="0.6"/>
+          <circle cx="450" cy="350" r="4" fill="#00b4d8" opacity="0.8"/>
+          <circle cx="200" cy="400" r="3" fill="#00b4d8" opacity="0.6"/>
+          <circle cx="350" cy="550" r="3" fill="#00b4d8" opacity="0.5"/>
+          <circle cx="150" cy="600" r="2" fill="#00b4d8" opacity="0.5"/>
+          <circle cx="500" cy="650" r="3" fill="#00b4d8" opacity="0.5"/>
+          <circle cx="400" cy="750" r="2" fill="#00b4d8" opacity="0.4"/>
+        </svg>
+      </div>
+      <div class="container py-5">
+        <div class="row min-vh-100 align-items-center">
+          <div class="col-lg-7">
+            <p class="vip-eyebrow">Exclusive Membership Program</p>
+            <h1 class="vip-hero-title">The <span class="teal-word">Elite</span><br />Experience</h1>
+            <div class="hero-divider"></div>
+            <p class="vip-hero-subtitle">Join an exclusive circle of high-stakes players who enjoy personalized service, premium rewards, and benefits that redefine what a casino experience can be.</p>
+            <div class="d-flex gap-3 flex-wrap">
+              <a href="#tiers" class="btn-teal">Explore Tiers</a>
+              <a href="games.html" class="btn-outline-teal">Browse Games</a>
+            </div>
+            <div class="vip-stats-row">
+              <div class="vip-stat">
+                <span class="vip-stat-num">4</span>
+                <span class="vip-stat-label">VIP Tiers</span>
+              </div>
+              <div class="vip-stat">
+                <span class="vip-stat-num">30%</span>
+                <span class="vip-stat-label">Max Cashback</span>
+              </div>
+              <div class="vip-stat">
+                <span class="vip-stat-num">24/7</span>
+                <span class="vip-stat-label">Dedicated Host</span>
+              </div>
+              <div class="vip-stat">
+                <span class="vip-stat-num">$0</span>
+                <span class="vip-stat-label">Withdrawal Fees</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIERS -->
+    <section class="tiers-section" id="tiers">
+      <div class="container">
+        <div class="text-center mb-6" style="margin-bottom: 4rem;">
+          <p class="sec-eyebrow">Membership Levels</p>
+          <h2 class="sec-title">Choose Your Tier</h2>
+          <div class="sec-line sec-line-center"></div>
+          <p class="sec-sub mx-auto">Hover over each tier to reveal your exclusive cashback rate. Progress through tiers by accumulating loyalty points.</p>
+        </div>
+        <div class="row g-4 justify-content-center">
+
+          <!-- Bronze -->
+          <div class="col-sm-6 col-xl-3 fade-up">
+            <div class="tier-card tier-bronze">
+              <div class="tier-card-inner">
+                <div class="tier-front">
+                  <div class="tier-front-inner">
+                    <div class="tier-icon">🥉</div>
+                    <span class="tier-badge">Bronze</span>
+                    <div class="tier-name">Bronze</div>
+                    <div class="tier-line"></div>
+                    <ul class="tier-perk-list">
+                      <li><i class="fas fa-check tier-accent"></i>Weekly cashback up to 5%</li>
+                      <li><i class="fas fa-check tier-accent"></i>Priority customer support</li>
+                      <li><i class="fas fa-check tier-accent"></i>Birthday bonus package</li>
+                      <li><i class="fas fa-check tier-accent"></i>Exclusive game previews</li>
+                      <li><i class="fas fa-times" style="opacity:0.3;"></i>Personal account manager</li>
+                      <li><i class="fas fa-times" style="opacity:0.3;"></i>Custom withdrawal limits</li>
+                    </ul>
+                    <p class="tier-hover-hint">Hover to reveal cashback</p>
+                  </div>
+                </div>
+                <div class="tier-back">
+                  <div class="tier-back-inner">
+                    <div class="tier-back-icon">🥉</div>
+                    <div class="tier-back-title">Bronze Cashback</div>
+                    <p class="tier-back-desc">Earn cashback on every bet you place, win or lose. Credited every Monday.</p>
+                    <div class="tier-back-cashback tier-accent">5%</div>
+                    <span class="tier-back-cashback-label">Weekly Cashback Rate</span>
+                    <a href="#" class="btn-tier">Join Bronze</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Silver -->
+          <div class="col-sm-6 col-xl-3 fade-up" style="transition-delay:0.1s">
+            <div class="tier-card tier-silver">
+              <div class="tier-card-inner">
+                <div class="tier-front">
+                  <div class="tier-front-inner">
+                    <div class="tier-icon">🥈</div>
+                    <span class="tier-badge">Silver</span>
+                    <div class="tier-name">Silver</div>
+                    <div class="tier-line"></div>
+                    <ul class="tier-perk-list">
+                      <li><i class="fas fa-check tier-accent"></i>Weekly cashback up to 10%</li>
+                      <li><i class="fas fa-check tier-accent"></i>24/7 priority support line</li>
+                      <li><i class="fas fa-check tier-accent"></i>Enhanced birthday bonus</li>
+                      <li><i class="fas fa-check tier-accent"></i>Exclusive tournament access</li>
+                      <li><i class="fas fa-check tier-accent"></i>Higher bet limits</li>
+                      <li><i class="fas fa-times" style="opacity:0.3;"></i>Personal account manager</li>
+                    </ul>
+                    <p class="tier-hover-hint">Hover to reveal cashback</p>
+                  </div>
+                </div>
+                <div class="tier-back">
+                  <div class="tier-back-inner">
+                    <div class="tier-back-icon">🥈</div>
+                    <div class="tier-back-title">Silver Cashback</div>
+                    <p class="tier-back-desc">Double the cashback of Bronze. Plus exclusive access to Silver-only tournaments with guaranteed prize pools.</p>
+                    <div class="tier-back-cashback tier-accent">10%</div>
+                    <span class="tier-back-cashback-label">Weekly Cashback Rate</span>
+                    <a href="#" class="btn-tier">Join Silver</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Gold -->
+          <div class="col-sm-6 col-xl-3 fade-up" style="transition-delay:0.2s">
+            <div class="tier-card tier-gold">
+              <div class="tier-card-inner">
+                <div class="tier-front">
+                  <div class="tier-front-inner">
+                    <div class="tier-icon">🥇</div>
+                    <span class="tier-badge">Gold</span>
+                    <div class="tier-name">Gold</div>
+                    <div class="tier-line"></div>
+                    <ul class="tier-perk-list">
+                      <li><i class="fas fa-check tier-accent"></i>Weekly cashback up to 20%</li>
+                      <li><i class="fas fa-check tier-accent"></i>Personal account manager</li>
+                      <li><i class="fas fa-check tier-accent"></i>$500 monthly free play bonus</li>
+                      <li><i class="fas fa-check tier-accent"></i>Custom withdrawal limits</li>
+                      <li><i class="fas fa-check tier-accent"></i>Luxury gift program</li>
+                      <li><i class="fas fa-check tier-accent"></i>Event invitations</li>
+                    </ul>
+                    <p class="tier-hover-hint">Hover to reveal cashback</p>
+                  </div>
+                </div>
+                <div class="tier-back">
+                  <div class="tier-back-inner">
+                    <div class="tier-back-icon">🥇</div>
+                    <div class="tier-back-title">Gold Cashback</div>
+                    <p class="tier-back-desc">Our premium tier includes a dedicated account manager and luxury rewards program with real-world gifts.</p>
+                    <div class="tier-back-cashback tier-accent">20%</div>
+                    <span class="tier-back-cashback-label">Weekly Cashback Rate</span>
+                    <a href="#" class="btn-tier">Join Gold</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Platinum -->
+          <div class="col-sm-6 col-xl-3 fade-up" style="transition-delay:0.3s">
+            <div class="tier-card tier-platinum">
+              <div class="tier-card-inner">
+                <div class="tier-front">
+                  <div class="tier-front-inner">
+                    <div class="tier-icon">💎</div>
+                    <span class="tier-badge">Platinum</span>
+                    <div class="tier-name">Platinum</div>
+                    <div class="tier-line"></div>
+                    <ul class="tier-perk-list">
+                      <li><i class="fas fa-check tier-accent"></i>Weekly cashback up to 30%</li>
+                      <li><i class="fas fa-check tier-accent"></i>Dedicated VIP host 24/7</li>
+                      <li><i class="fas fa-check tier-accent"></i>Unlimited withdrawals</li>
+                      <li><i class="fas fa-check tier-accent"></i>Private table reservations</li>
+                      <li><i class="fas fa-check tier-accent"></i>Real-world luxury rewards</li>
+                      <li><i class="fas fa-check tier-accent"></i>Exclusive live events</li>
+                    </ul>
+                    <p class="tier-hover-hint">Hover to reveal cashback</p>
+                  </div>
+                </div>
+                <div class="tier-back">
+                  <div class="tier-back-inner">
+                    <div class="tier-back-icon">💎</div>
+                    <div class="tier-back-title">Platinum Cashback</div>
+                    <p class="tier-back-desc">The pinnacle of VIP gaming. Personalized service at every level, with rewards that extend beyond the casino.</p>
+                    <div class="tier-back-cashback tier-accent">30%</div>
+                    <span class="tier-back-cashback-label">Weekly Cashback Rate</span>
+                    <a href="#" class="btn-tier">Apply Now</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="benefits-section">
+      <div class="container">
+        <div class="row g-5 align-items-start">
+          <div class="col-lg-5">
+            <p class="sec-eyebrow">Exclusive Perks</p>
+            <h2 class="sec-title">VIP Benefits That Set Us Apart</h2>
+            <div class="sec-line"></div>
+            <p class="sec-sub" style="max-width: 400px;">Every tier comes with a curated set of privileges designed to make your gaming experience extraordinary.</p>
+            <div class="mt-4">
+              <a href="#tiers" class="btn-teal">View Tiers</a>
+            </div>
+          </div>
+          <div class="col-lg-7">
+            <div class="benefit-row fade-up">
+              <div class="benefit-icon-box"><i class="fas fa-user-tie"></i></div>
+              <div class="benefit-text">
+                <h5>Personal VIP Host</h5>
+                <p>Gold and Platinum members receive a dedicated account manager who knows your preferences and is available around the clock to fulfill any request.</p>
+              </div>
+            </div>
+            <div class="benefit-row fade-up" style="transition-delay:0.07s">
+              <div class="benefit-icon-box"><i class="fas fa-money-bill-transfer"></i></div>
+              <div class="benefit-text">
+                <h5>Instant Unlimited Withdrawals</h5>
+                <p>No waiting periods, no withdrawal limits for Platinum members. Get your winnings transferred instantly to your preferred payment method.</p>
+              </div>
+            </div>
+            <div class="benefit-row fade-up" style="transition-delay:0.14s">
+              <div class="benefit-icon-box"><i class="fas fa-trophy"></i></div>
+              <div class="benefit-text">
+                <h5>Exclusive VIP Tournaments</h5>
+                <p>Compete in invite-only tournaments with prize pools up to $1,000,000. Quarterly events feature live sessions with celebrity dealers.</p>
+              </div>
+            </div>
+            <div class="benefit-row fade-up" style="transition-delay:0.21s">
+              <div class="benefit-icon-box"><i class="fas fa-gift"></i></div>
+              <div class="benefit-text">
+                <h5>Luxury Gift Program</h5>
+                <p>From designer watches to luxury travel packages — our Platinum members receive curated real-world gifts tailored to their lifestyle.</p>
+              </div>
+            </div>
+            <div class="benefit-row fade-up" style="transition-delay:0.28s">
+              <div class="benefit-icon-box"><i class="fas fa-table-tennis-paddle-ball"></i></div>
+              <div class="benefit-text">
+                <h5>Private Table Access</h5>
+                <p>Reserve private live dealer tables with custom bet limits. Your own room, your own dealer, your own rules — completely personalized.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section class="compare-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="sec-eyebrow">Feature Comparison</p>
+          <h2 class="sec-title">Tier Benefits at a Glance</h2>
+          <div class="sec-line sec-line-center"></div>
+        </div>
+        <div class="compare-table-wrap">
+          <table class="compare-table">
+            <thead>
+              <tr style="background: rgba(0,180,216,0.05);">
+                <th style="width:35%">Feature</th>
+                <th class="th-bronze">Bronze</th>
+                <th class="th-silver">Silver</th>
+                <th class="th-gold">Gold</th>
+                <th class="th-plat">Platinum</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Weekly Cashback</td>
+                <td style="color:var(--bronze)">5%</td>
+                <td style="color:var(--silver)">10%</td>
+                <td style="color:var(--gold-vip)">20%</td>
+                <td style="color:var(--teal)">30%</td>
+              </tr>
+              <tr>
+                <td>Priority Support</td>
+                <td><i class="fas fa-check td-check"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+              </tr>
+              <tr>
+                <td>Birthday Bonus</td>
+                <td><i class="fas fa-check td-check"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+              </tr>
+              <tr>
+                <td>Personal Account Manager</td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+              </tr>
+              <tr>
+                <td>Private Tables</td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+              </tr>
+              <tr>
+                <td>Luxury Gift Program</td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+              </tr>
+              <tr>
+                <td>Unlimited Withdrawals</td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+              </tr>
+              <tr>
+                <td>VIP Live Events</td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+              </tr>
+              <tr>
+                <td>Dedicated VIP Host 24/7</td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-times td-cross"></i></td>
+                <td><i class="fas fa-check td-check"></i></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXCLUSIVE OFFERS -->
+    <section class="offers-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="sec-eyebrow">VIP Exclusives</p>
+          <h2 class="sec-title">Current VIP Offers</h2>
+          <div class="sec-line sec-line-center"></div>
+          <p class="sec-sub mx-auto">As a VIP member, you gain access to offers that are never available to the general public.</p>
+        </div>
+        <div class="row g-4">
+          <div class="col-md-4 fade-up">
+            <div class="offer-card">
+              <div class="offer-header offer-h1">
+                <span class="offer-ribbon">VIP Only</span>
+                🏆
+              </div>
+              <div class="offer-body">
+                <div class="offer-title">Million Dollar Tournament</div>
+                <p class="offer-desc">Quarterly live poker tournament exclusively for Gold and Platinum members. Top prize guaranteed each quarter.</p>
+                <div class="offer-value">$1,000,000</div>
+                <span class="offer-value-sub">Guaranteed Prize Pool</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 fade-up" style="transition-delay:0.1s">
+            <div class="offer-card">
+              <div class="offer-header offer-h2">
+                <span class="offer-ribbon">Platinum</span>
+                ✈️
+              </div>
+              <div class="offer-body">
+                <div class="offer-title">Monaco Grand Prix Package</div>
+                <p class="offer-desc">Our top Platinum members are invited to attend exclusive live gaming events in Monte Carlo. All expenses covered.</p>
+                <div class="offer-value">Priceless</div>
+                <span class="offer-value-sub">Fully Paid Luxury Experience</span>
+              </div>
+            </div>
+          </div>
+          <div class="col-md-4 fade-up" style="transition-delay:0.2s">
+            <div class="offer-card">
+              <div class="offer-header offer-h3">
+                <span class="offer-ribbon">Weekly</span>
+                💰
+              </div>
+              <div class="offer-body">
+                <div class="offer-title">VIP Reload Package</div>
+                <p class="offer-desc">Every Friday, VIP members receive a boosted reload bonus on top of their standard cashback. Stack your rewards.</p>
+                <div class="offer-value">Up to 75%</div>
+                <span class="offer-value-sub">Reload Bonus Boost</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW TO JOIN -->
+    <section class="join-section">
+      <div class="container">
+        <div class="text-center mb-5">
+          <p class="sec-eyebrow">Getting Started</p>
+          <h2 class="sec-title">How to Join the VIP Club</h2>
+          <div class="sec-line sec-line-center"></div>
+        </div>
+        <div class="row g-0">
+          <div class="col-sm-6 col-lg-3 fade-up">
+            <div class="step-card">
+              <span class="step-number">01</span>
+              <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+              <h5 class="step-title">Create Account</h5>
+              <p class="step-desc">Sign up in 60 seconds. No complex forms — just your email and a secure password to get started immediately.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 fade-up" style="transition-delay:0.1s">
+            <div class="step-card">
+              <span class="step-number">02</span>
+              <div class="step-icon"><i class="fas fa-wallet"></i></div>
+              <h5 class="step-title">Make a Deposit</h5>
+              <p class="step-desc">Fund your account using 50+ payment methods. Your first deposit activates your VIP journey immediately.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 fade-up" style="transition-delay:0.2s">
+            <div class="step-card">
+              <span class="step-number">03</span>
+              <div class="step-icon"><i class="fas fa-gamepad"></i></div>
+              <h5 class="step-title">Play &amp; Earn Points</h5>
+              <p class="step-desc">Every bet earns loyalty points. Accumulate points to advance through Bronze, Silver, Gold, and Platinum tiers.</p>
+            </div>
+          </div>
+          <div class="col-sm-6 col-lg-3 fade-up" style="transition-delay:0.3s">
+            <div class="step-card">
+              <span class="step-number">04</span>
+              <div class="step-icon"><i class="fas fa-crown"></i></div>
+              <h5 class="step-title">Unlock Rewards</h5>
+              <p class="step-desc">As you advance, your exclusive benefits unlock automatically. Your VIP host will reach out personally.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+      <div class="container">
+        <p class="sec-eyebrow">Begin Your Journey</p>
+        <h2 class="cta-title">Step Into the <span class="teal-word">Elite</span><br />Today</h2>
+        <p class="cta-sub">Your VIP journey begins with a single play. Join over 12,000 active VIP members who enjoy life-changing rewards every week.</p>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="games.html" class="btn-teal">Start Playing Now</a>
+          <a href="#tiers" class="btn-outline-teal">Compare Tiers</a>
+        </div>
+        <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 1.5rem;">T&amp;Cs apply. 18+ only. Please gamble responsibly.</p>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="row g-5">
+          <div class="col-lg-4">
+            <span class="footer-brand"><em>Royal</em><span>Flush</span></span>
+            <p class="footer-tagline">The premier VIP casino experience. Licensed, secure, and dedicated to your success since 2010.</p>
+            <div class="footer-social">
+              <a href="#" class="social-btn"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+            </div>
+          </div>
+          <div class="col-6 col-lg-2">
+            <p class="footer-heading">VIP Club</p>
+            <a href="#tiers" class="footer-link">Bronze Tier</a>
+            <a href="#tiers" class="footer-link">Silver Tier</a>
+            <a href="#tiers" class="footer-link">Gold Tier</a>
+            <a href="#tiers" class="footer-link">Platinum Tier</a>
+          </div>
+          <div class="col-6 col-lg-2">
+            <p class="footer-heading">Account</p>
+            <a href="#" class="footer-link">Sign Up</a>
+            <a href="#" class="footer-link">Login</a>
+            <a href="games.html" class="footer-link">Games</a>
+            <a href="#" class="footer-link">Promotions</a>
+          </div>
+          <div class="col-6 col-lg-2">
+            <p class="footer-heading">Support</p>
+            <a href="#" class="footer-link">Help Center</a>
+            <a href="#" class="footer-link">Live Chat</a>
+            <a href="#" class="footer-link">Responsible Play</a>
+            <a href="#" class="footer-link">Payments</a>
+          </div>
+          <div class="col-6 col-lg-2">
+            <p class="footer-heading">Company</p>
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="#" class="footer-link">About Us</a>
+            <a href="#" class="footer-link">Licensing</a>
+            <a href="#" class="footer-link">Careers</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 Royal Flush Casino. All rights reserved.</p>
+          <div class="footer-legal">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Fade-up observer
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+      // Create floating particles
+      const container = document.getElementById('particles-container');
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement('div');
+        p.className = 'particle';
+        const size = Math.random() * 3 + 1;
+        const dx = (Math.random() - 0.5) * 200;
+        p.style.cssText = `
+          left: ${Math.random() * 100}%;
+          width: ${size}px;
+          height: ${size}px;
+          --dx: ${dx}px;
+          animation-duration: ${Math.random() * 10 + 8}s;
+          animation-delay: ${Math.random() * 10}s;
+          opacity: 0;
+        `;
+        container.appendChild(p);
+      }
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', e => {
+          const id = a.getAttribute('href').slice(1);
+          const el = document.getElementById(id);
+          if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+        });
+      });
+    </script>
+  </body>
+</html>
